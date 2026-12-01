@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Sports Lab · look prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&family=Libre+Franklin:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh}
+#stage{min-height:100vh}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+svg{display:block}
+.sb-logo,.fc-logo,.rf-logo,.bk-logo{white-space:nowrap;flex-shrink:0}
+@media (max-width:600px){.sb-logo{font-size:21px}.rf-logo{font-size:24px}.fc-logo,.bk-logo{font-size:17px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===================================================== 1 SCOREBOARD */
+.sb{--green:#1d4a37;--deep:#123326;--rail:#0e2a1f;--cream:#f1e8d0;--ink:#16201b;--sub:#4c5a52;--line:#d9cfb5;--mustard:#e3b341;--brick:#b4462f;--win:#2f7a4f;
+  background:#f6f1e3;color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;min-height:100vh}
+.sb ::selection{background:var(--mustard);color:var(--ink)}
+.sb a{color:inherit}
+.sb-top{background:var(--green);color:var(--cream);border-bottom:6px solid var(--deep)}
+.sb-top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.sb-logo{display:flex;align-items:center;gap:10px;font:800 26px/1 "Big Shoulders Display",sans-serif;letter-spacing:.01em;text-decoration:none}
+.sb-logo svg{width:30px;height:30px}
+.sb-nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.sb-nav a{font:700 15px/1 "Big Shoulders Display",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:9px 11px;border-radius:3px;color:#cfe0d4;white-space:nowrap}
+.sb-nav a[aria-current]{background:var(--cream);color:var(--green)}
+.sb-nav a:hover{color:#fff}
+.sb-hero{background:var(--deep);color:var(--cream);padding:34px 0 30px}
+.sb-hero h1{font:900 clamp(34px,5vw,58px)/.95 "Big Shoulders Display",sans-serif;letter-spacing:.005em;margin:0 0 10px;text-transform:uppercase;max-width:16ch}
+.sb-hero p{margin:0;color:#c7d6cb;max-width:58ch}
+.sb-board{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.sb-line{background:var(--rail);border-radius:4px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;row-gap:6px;align-items:center}
+.sb-line .lg{grid-column:1/-1;font:700 12px/1 "Big Shoulders Display";letter-spacing:.12em;text-transform:uppercase;color:#9fb7a7;display:flex;justify-content:space-between}
+.sb-line .lg b{color:var(--mustard);font-weight:800}
+.sb-team{font:700 18px/1 "Big Shoulders Display";letter-spacing:.04em;text-transform:uppercase}
+.tile{display:inline-flex;gap:3px}
+.tile i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:34px;background:var(--cream);color:var(--ink);border-radius:2px;
+  font:800 26px/1 "Big Shoulders Display";position:relative;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.tile i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.18)}
+.tile.sm i{width:20px;height:26px;font-size:20px}
+.sb-flip .tile i{animation:flip .5s cubic-bezier(.23,1,.32,1) both}
+.sb-flip .tile i:nth-child(2){animation-delay:.06s}.sb-flip .tile i:nth-child(3){animation-delay:.12s}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.sb-main{padding-top:30px;padding-bottom:60px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+@media (max-width:900px){.sb-main{grid-template-columns:1fr}}
+.sb h2{font:900 26px/1 "Big Shoulders Display";text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px;color:var(--green)}
+.sb-card{background:#fffdf6;border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(22,32,27,.06),0 6px 18px -10px rgba(22,32,27,.25)}
+.sb-pick{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.sb-pick h3{margin:0;font:800 30px/1 "Big Shoulders Display";text-transform:uppercase;letter-spacing:.01em}
+.sb-pick .meta{font-size:13px;color:var(--sub);margin-top:4px}
+.sb-dog{display:inline-block;margin-top:10px;font:700 12px/1 "Public Sans";color:#7a5200;background:#f6e3b0;border-radius:3px;padding:5px 7px}
+.sb-pcts{display:flex;gap:16px;text-align:center}
+.sb-pcts small{display:block;font:700 11px/1 "Big Shoulders Display";letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:6px}
+.sb-pcts .k .tile i{background:#e5e0d2;color:#6c7069}
+.sb-lines{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;margin:16px 0 12px;overflow:hidden}
+.sb-lines div{padding:9px 11px;border-right:1px solid var(--line)}.sb-lines div:last-child{border-right:0}
+.sb-lines span{display:block;font-size:12px;color:var(--sub)}.sb-lines b{font:800 22px/1.1 "Big Shoulders Display"}
+.sb-why{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px;color:#2c3a32}
+.sb-why li{display:grid;grid-template-columns:88px 1fr;gap:10px}
+.sb-why b{font:700 12px/1.6 "Big Shoulders Display";letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.sb-pay{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
+.sb-pay strong{color:var(--win)}
+.sb-games{display:grid;gap:10px}
+.sb-game{background:#fffdf6;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.sb-game .hd{display:flex;justify-content:space-between;font:700 12px/1 "Big Shoulders Display";letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.sb-game .hd b{color:var(--brick)}
+.sb-row{display:grid;grid-template-columns:1fr 54px 64px 54px;align-items:center;gap:8px;padding:4px 0;font-size:14px}
+.sb-row.h{font:700 11px/1 "Big Shoulders Display";letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.sb-row .t{font-weight:600}.sb-row .n{text-align:right;font:800 18px/1 "Big Shoulders Display";font-variant-numeric:tabular-nums}
+.sb-note{font-size:13px;color:var(--sub);margin-top:10px}
+.sb-btn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--mustard);color:var(--ink);font:800 16px/1 "Big Shoulders Display";letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;border-radius:4px;text-decoration:none;box-shadow:0 2px 0 #b08624}
+.sb-btn:hover{filter:brightness(1.05)}
+
+/* ===================================================== 2 FORECAST */
+.fc{--bg:#f3f6f9;--panel:#fff;--ink:#0f2233;--sub:#4a5b6b;--line:#dbe3ea;--r1:#2c5fa8;--r2:#1f9e95;--r3:#e8b04b;--r4:#e2573a;--sel:#d9e7f7;
+  background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;min-height:100vh}
+.fc-lines b,.fc-team b,.fc-big .m,.fc-mini span:last-child,.fc-scale{font-variant-numeric:tabular-nums}
+.fc ::selection{background:var(--sel)}
+.fc-top{background:var(--ink);color:#fff}
+.fc-top .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.fc-logo{display:flex;align-items:center;gap:10px;font:800 19px/1 "Schibsted Grotesk";text-decoration:none;color:#fff;letter-spacing:-.01em}
+.fc-logo svg{width:26px;height:26px}
+.fc-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.fc-nav a{color:#b5c3d1;text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.fc-nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.fc-nav a:hover{color:#fff}
+.fc-ramp{height:4px;background:linear-gradient(90deg,var(--r1),var(--r2) 40%,var(--r3) 70%,var(--r4))}
+.fc-hero{padding:34px 0 8px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:end}
+@media (max-width:900px){.fc-hero{grid-template-columns:1fr}}
+.fc h1{font:800 clamp(32px,4.4vw,50px)/1.04 "Schibsted Grotesk";letter-spacing:-.03em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
+.fc-hero p{margin:0;color:var(--sub);max-width:56ch;font-size:16px}
+.fc-today{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,34,51,.05),0 10px 30px -18px rgba(15,34,51,.35)}
+.fc-today h2{font:700 13px/1 "Schibsted Grotesk";margin:0 0 12px;color:var(--sub)}
+.fc-mini{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.fc-mini:first-of-type{border-top:0}
+.fc-mini .lg{font-size:12px;color:var(--sub);width:42px}
+.fc-band{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--r1),var(--r2) 40%,var(--r3) 70%,var(--r4));opacity:.9}
+.fc-band i{position:absolute;top:-4px;width:3px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px #fff}
+.fc-band i.k{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.fc-main{padding-top:26px;padding-bottom:60px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+@media (max-width:900px){.fc-main{grid-template-columns:1fr}}
+.fc h3.sec{font:800 20px/1.2 "Schibsted Grotesk";letter-spacing:-.015em;margin:0 0 12px}
+.fc-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(15,34,51,.05),0 10px 30px -18px rgba(15,34,51,.35)}
+.fc-pick{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.fc-pick h4{margin:0;font:800 24px/1.1 "Schibsted Grotesk";letter-spacing:-.02em}
+.fc-pick .meta{font-size:13px;color:var(--sub);margin-top:3px}
+.fc-tag{font-size:12px;font-weight:700;color:#8a4b00;background:#fdecc8;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.fc-chance{margin:18px 0 6px}
+.fc-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:6px}
+.fc-big{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,var(--r1),var(--r2) 40%,var(--r3) 70%,var(--r4))}
+.fc-big .m{position:absolute;top:-30px;transform:translateX(-50%);text-align:center;font:800 15px/1 "Schibsted Grotesk";white-space:nowrap}
+.fc-big .m small{display:block;font:600 11px/1.2 "Schibsted Grotesk";color:var(--sub)}
+.fc-big .m::after{content:"";display:block;margin:4px auto 0;width:3px;height:30px;border-radius:2px;background:var(--ink)}
+.fc-big .m.k::after{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.fc-big .gap{position:absolute;top:6px;height:10px;background:rgba(255,255,255,.55);border-radius:5px}
+.fc-sum{font-size:15px;margin:20px 0 14px}.fc-sum b{font-weight:800}
+.fc-lines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.fc-lines div{background:var(--bg);border-radius:8px;padding:8px 10px}.fc-lines span{display:block;font-size:12px;color:var(--sub)}.fc-lines b{font-size:20px;font-weight:800}
+.fc-why{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:#26394b}
+.fc-why li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.fc-why svg{width:16px;height:16px;margin-top:3px;color:var(--r2)}
+.fc-pay{margin-top:14px;font-size:14px;padding-top:12px;border-top:1px solid var(--line)}.fc-pay strong{color:#167a46}
+.fc-games{display:grid;gap:12px}
+.fc-game{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fc-game .hd{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:8px}
+.fc-game .hd b{color:var(--r4)}
+.fc-team{display:grid;grid-template-columns:1fr auto;font-size:15px;padding:2px 0}
+.fc-team b{font-weight:800;font-size:18px}
+.fc-game .fc-band{margin-top:10px;height:10px}
+.fc-legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:8px}
+.fc-legend i{display:inline-block;width:3px;height:12px;background:var(--ink);border-radius:2px;margin-right:6px;vertical-align:-2px}
+.fc-legend i.k{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.fc-btn{display:inline-flex;margin-top:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:8px}
+.fc-btn:hover{background:#1c3a55}
+.fc-grow{animation:grow .6s cubic-bezier(.23,1,.32,1) both;transform-origin:left}
+@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* ===================================================== 3 RACING FORM */
+.rf{--paper:#f4d8c6;--paper2:#efcbb5;--ink:#1b1512;--sub:#5d4a3f;--rule:#c9a48d;--red:#b3122a;--win:#1f6b3a;
+  background:var(--paper);color:var(--ink);font:15px/1.45 "Libre Franklin",system-ui,sans-serif;min-height:100vh;font-variant-numeric:tabular-nums}
+.rf ::selection{background:var(--ink);color:var(--paper)}
+.rf-top{border-bottom:3px solid var(--ink)}
+.rf-top .wrap{display:flex;align-items:flex-end;gap:24px;padding-top:16px;padding-bottom:10px}
+.rf-logo{font:700 34px/1 "Archivo Narrow",sans-serif;letter-spacing:-.01em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.rf-logo svg{width:30px;height:30px}
+.rf-nav{display:flex;gap:16px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.rf-nav a{font:600 14px/1 "Archivo Narrow";text-transform:uppercase;letter-spacing:.06em;color:var(--ink);text-decoration:none;white-space:nowrap;padding-bottom:6px;border-bottom:2px solid transparent}
+.rf-nav a[aria-current]{border-color:var(--red);color:var(--red)}
+.rf-nav a:hover{border-color:var(--ink)}
+.rf-strap{border-bottom:1px solid var(--ink)}
+.rf-strap .wrap{display:flex;gap:18px;font:500 13px/1 "Archivo Narrow";padding-top:7px;padding-bottom:7px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.rf-strap b{font-weight:700}.rf-strap .live{color:var(--red);font-weight:700}
+.rf-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;padding:26px 0 18px;border-bottom:1px solid var(--rule)}
+@media (max-width:900px){.rf-hero{grid-template-columns:1fr}}
+.rf h1{font:700 clamp(34px,5vw,56px)/1 "Archivo Narrow";letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.rf-hero p{margin:0;max-width:58ch;color:#3a2c24}
+.rf-tbl{width:100%;border-collapse:collapse;font:500 14px/1.3 "Archivo Narrow"}
+.rf-tbl th{text-align:left;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--ink);padding:6px 6px}
+.rf-tbl td{border-bottom:1px solid var(--rule);padding:7px 6px}
+.rf-tbl .num{text-align:right}
+.rf-tbl tr:hover td{background:var(--paper2)}
+.form{display:inline-flex;gap:2px}
+.form i{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;font:700 11px/1 "Archivo Narrow";border:1px solid var(--ink)}
+.form i.w{background:var(--ink);color:var(--paper)}
+.rf-main{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;padding-top:22px;padding-bottom:60px}
+@media (max-width:900px){.rf-main{grid-template-columns:1fr}}
+.rf h2{font:700 24px/1 "Archivo Narrow";margin:0 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.rf-pick{padding-bottom:16px}
+.rf-pick .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rf-pick h3{margin:0;font:700 30px/1 "Archivo Narrow";letter-spacing:-.01em}
+.rf-odds{font:700 30px/1 "Archivo Narrow";color:var(--red)}
+.rf-pick .meta{font-size:13px;color:var(--sub);margin:4px 0 12px}
+.rf-pp{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:12px}
+.rf-pp div{padding:7px 8px;border-right:1px solid var(--rule)}.rf-pp div:last-child{border-right:0}
+.rf-pp span{display:block;font:600 11px/1 "Archivo Narrow";text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin-bottom:4px}
+.rf-pp b{font:700 22px/1 "Archivo Narrow"}
+.rf-pp .hi b{color:var(--red)}
+.rf-why{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:6px}
+.rf-why li b{font-weight:800}
+.rf-pay{margin-top:12px;font-size:14px;padding:9px 11px;background:var(--paper2);border:1px solid var(--rule)}
+.rf-pay strong{color:var(--win)}
+.rf-btn{display:inline-flex;margin-top:18px;background:var(--ink);color:var(--paper);font:700 15px/1 "Archivo Narrow";text-transform:uppercase;letter-spacing:.06em;padding:11px 15px;text-decoration:none}
+.rf-btn:hover{background:var(--red)}
+
+/* ===================================================== 4 SPORTSBOOK (canon) */
+.bk{--bg:#0e1116;--panel:#161b22;--panel2:#1d232c;--ink:#e8edf3;--sub:#8d99a6;--line:#262d37;--go:#3fd17f;--live:#ff5b5b;
+  background:var(--bg);color:var(--ink);font:15px/1.5 "Barlow",system-ui,sans-serif;min-height:100vh;font-variant-numeric:tabular-nums}
+.bk ::selection{background:var(--go);color:#062b16}
+.bk-top{background:var(--panel);border-bottom:1px solid var(--line)}
+.bk-top .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.bk-logo{display:flex;align-items:center;gap:9px;font:800 19px/1 "Barlow";color:var(--ink);text-decoration:none}
+.bk-logo svg{width:26px;height:26px}
+.bk-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bk-nav a{color:var(--sub);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.bk-nav a[aria-current]{color:var(--ink);background:var(--panel2)}
+.bk-nav a:hover{color:var(--ink)}
+.bk-hero{padding-top:30px;padding-bottom:6px}
+.bk h1{font:800 clamp(30px,4vw,44px)/1.05 "Barlow";letter-spacing:-.02em;margin:0 0 8px}
+.bk-hero p{margin:0;color:var(--sub);max-width:60ch}
+.bk-main{padding-top:22px;padding-bottom:60px;display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+@media (max-width:900px){.bk-main{grid-template-columns:1fr}}
+.bk h2{font:700 18px/1 "Barlow";margin:0 0 12px}
+.bk-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.bk-pick{display:flex;justify-content:space-between;gap:10px}
+.bk-pick h3{margin:0;font:800 22px/1.1 "Barlow"}
+.bk-pick .meta{font-size:13px;color:var(--sub)}
+.bk-tag{font-size:12px;font-weight:700;color:#ffcf66;background:rgba(255,207,102,.12);border-radius:6px;padding:3px 8px;height:max-content}
+.bk-bars{margin:14px 0;display:grid;gap:8px}
+.bk-bar{display:grid;grid-template-columns:70px 1fr 44px;gap:10px;align-items:center;font-size:13px;color:var(--sub)}
+.bk-bar div{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.bk-bar div i{display:block;height:100%;background:var(--go);border-radius:4px}
+.bk-bar.k div i{background:#5b6675}
+.bk-bar b{color:var(--ink);text-align:right}
+.bk-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.bk-odds button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:700 18px/1 "Barlow";padding:10px 8px;text-align:left;cursor:pointer}
+.bk-odds button span{display:block;font:500 12px/1.2 "Barlow";color:var(--sub);margin-bottom:5px}
+.bk-odds button:hover{border-color:var(--go)}
+.bk-why{margin:0;padding:0 0 0 18px;font-size:14px;color:#c4cdd6;display:grid;gap:5px}
+.bk-pay{margin-top:12px;font-size:14px;color:var(--sub)}.bk-pay strong{color:var(--go)}
+.bk-game{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.bk-game .hd{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:6px}
+.bk-game .hd b{color:var(--live)}
+.bk-g{display:grid;grid-template-columns:1fr 42px 64px 64px;gap:8px;align-items:center;padding:3px 0}
+.bk-g .s{font-weight:800;font-size:18px;text-align:right}
+.bk-g button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:700 14px/1 "Barlow";padding:7px 0;cursor:pointer}
+.bk-g button:hover{border-color:var(--go)}
+.bk-btn{display:inline-flex;margin-top:18px;background:var(--go);color:#062b16;font-weight:800;padding:11px 16px;border-radius:8px;text-decoration:none}
+
+/* ===================================================== picker (verbatim spec) */
+.proto-picker{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 24px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.proto-picker-highlight{position:absolute;top:4px;left:0;height:28px;border-radius:999px;background:rgba(255,255,255,.12)}
+.proto-picker[data-ready] .proto-picker-highlight{transition:transform 250ms cubic-bezier(.23,1,.32,1),width 250ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.proto-picker[data-ready] .proto-picker-highlight{transition:none}}
+.proto-picker-item{position:relative;display:flex;align-items:center;height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.55);font:inherit;cursor:pointer;transition:color 150ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.proto-picker-item:hover{color:rgba(255,255,255,.85)}}
+.proto-picker-item:active{transform:scale(.97)}
+.proto-picker-item:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+.proto-picker-item[data-active]{color:#fff}
+.proto-picker-divider{width:1px;height:16px;margin:0 4px;background:rgba(255,255,255,.12)}
+.proto-picker-replay{padding:0 10px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Scoreboard</button>
+  <button class="proto-picker-item">Forecast</button>
+  <button class="proto-picker-item">Racing form</button>
+  <button class="proto-picker-item">Sportsbook</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+<script>
+const NAV = ["Live", "Bets", "Players", "NFL", "NBA", "NHL", "Bracket", "FPL", "F1", "Parlays", "Record"];
+const nav = (cls) => NAV.map(n => `<a href="#"${n === "Bets" ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+const mark = (fg, accent, gold) => `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="20" width="3" height="6" rx="1" fill="${fg}" opacity=".7"/><rect x="8" y="15" width="3" height="11" rx="1" fill="${fg}" opacity=".85"/><rect x="14.5" y="9" width="3" height="17" rx="1" fill="${accent}"/><rect x="21" y="15" width="3" height="11" rx="1" fill="${fg}" opacity=".85"/><rect x="26" y="20" width="3" height="6" rx="1" fill="${fg}" opacity=".7"/><circle cx="16" cy="5" r="2.2" fill="${gold}"/><rect x="2" y="27.5" width="28" height="1.2" rx=".6" fill="${fg}" opacity=".4"/></svg>`;
+const tiles = (s, cls = "") => `<span class="tile ${cls}">${[...String(s)].map(c => `<i>${c}</i>`).join("")}</span>`;
+const check = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>`;
+
+/* shared real content */
+const WHY = [
+  ["Strength", "CHI rate #21 of 30 in the NBA (−2.1 pts vs average); CLE #16 (+0.6)."],
+  ["Injuries", "CLE without Donovan Mitchell (out, worth ~3.9 pts); CHI: no key injuries."],
+  ["Form", "Last 5: CHI 2-3 (+4.0 a game), CLE 3-2 (+3.0)."],
+  ["Our number", "CHI at home: we expect them to lose by 0.2; Kalshi's 26% says by 7.9."],
+];
+
+function scoreboard() {
+  return `<div class="sb sb-flip">
+  <header class="sb-top"><div class="wrap"><a class="sb-logo" href="#">${mark("#f1e8d0", "#e3b341", "#e3b341")}Monte Sports Lab</a><nav class="sb-nav" aria-label="Sections">${nav()}</nav></div></header>
+  <section class="sb-hero"><div class="wrap">
+    <h1>Every game, played a million times</h1>
+    <p>Live scores and odds from DraftKings and Kalshi, our own simulated chances beside them, and the reasons behind every number.</p>
+    <div class="sb-board" aria-label="Live scores">
+      <div class="sb-line"><div class="lg">NBA <b>Q3 4:12</b></div><span class="sb-team">Bulls</span>${tiles("78")}<span class="sb-team">Cavaliers</span>${tiles("81")}</div>
+      <div class="sb-line"><div class="lg">NHL <b>2nd 11:40</b></div><span class="sb-team">Wild</span>${tiles("2")}<span class="sb-team">Sharks</span>${tiles("1")}</div>
+      <div class="sb-line"><div class="lg">NBA <b>Q2 0:48</b></div><span class="sb-team">Grizzlies</span>${tiles("54")}<span class="sb-team">Hornets</span>${tiles("47")}</div>
+    </div>
+  </div></section>
+  <main class="wrap sb-main">
+    <section><h2>Best bet right now</h2>
+      <article class="sb-card">
+        <div class="sb-pick"><div><h3>Chicago Bulls</h3><div class="meta">vs Cleveland Cavaliers · Tonight 8:00 PM ET · 4-12 vs 9-8</div><span class="sb-dog">Underdog · even in our sims they lose 51% of the time</span></div>
+          <div class="sb-pcts"><div>${tiles("49")}<small>Our sims %</small></div><div class="k">${tiles("26")}<small>Kalshi %</small></div></div></div>
+        <div class="sb-lines"><div><span>DraftKings</span><b>+270</b></div><div><span>Kalshi</span><b>+292</b></div><div><span>Our sims</span><b>+103</b></div></div>
+        <ul class="sb-why">${WHY.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>
+        <div class="sb-pay">Bet $9.85 on Kalshi (36 contracts at 26¢, fee included), get back <b>$36.00</b> if they win: <strong>+$26.15</strong>.</div>
+      </article>
+      <a class="sb-btn" href="#">See all 12 picks</a>
+    </section>
+    <section><h2>Live odds</h2><div class="sb-games">
+      <div class="sb-game"><div class="hd"><span>NBA · United Center</span><b>Q3 4:12</b></div>
+        <div class="sb-row h"><span></span><span class="n">Score</span><span class="n">DK</span><span class="n">Ours</span></div>
+        <div class="sb-row"><span class="t">Cleveland Cavaliers</span><span class="n">81</span><span class="n">−180</span><span class="n">69%</span></div>
+        <div class="sb-row"><span class="t">Chicago Bulls</span><span class="n">78</span><span class="n">+150</span><span class="n">31%</span></div></div>
+      <div class="sb-game"><div class="hd"><span>NHL · SAP Center</span><b>2nd 11:40</b></div>
+        <div class="sb-row h"><span></span><span class="n">Score</span><span class="n">DK</span><span class="n">Ours</span></div>
+        <div class="sb-row"><span class="t">Minnesota Wild</span><span class="n">2</span><span class="n">−185</span><span class="n">74%</span></div>
+        <div class="sb-row"><span class="t">San Jose Sharks</span><span class="n">1</span><span class="n">+155</span><span class="n">26%</span></div></div>
+      <p class="sb-note">Hover any line to see what it means for a $10 bet.</p>
+    </div></section>
+  </main></div>`;
+}
+
+function band(ours, kalshi) {
+  return `<div class="fc-band" role="img" aria-label="Our sims ${ours}%, Kalshi ${kalshi}%"><i style="left:${ours}%"></i><i class="k" style="left:${kalshi}%"></i></div>`;
+}
+function forecast() {
+  return `<div class="fc">
+  <header class="fc-top"><div class="wrap"><a class="fc-logo" href="#">${mark("#ffffff", "#e2573a", "#e8b04b")}Monte Sports Lab</a><nav class="fc-nav" aria-label="Sections">${nav()}</nav></div></header>
+  <div class="fc-ramp" aria-hidden="true"></div>
+  <div class="wrap">
+    <section class="fc-hero">
+      <div><h1>Tonight's chances, played out a million times</h1>
+      <p>Like a weather forecast for every game: our simulated chance next to what DraftKings and Kalshi are charging, with the reasons in plain English.</p>
+      <a class="fc-btn" href="#">Open live odds</a></div>
+      <aside class="fc-today fc-grow"><h2>Our sims vs Kalshi, tonight</h2>
+        <div class="fc-mini"><span class="lg">NBA</span>${band(49, 26)}<span>CHI 49 / 26</span></div>
+        <div class="fc-mini"><span class="lg">NHL</span>${band(74, 62)}<span>MIN 74 / 62</span></div>
+        <div class="fc-mini"><span class="lg">NBA</span>${band(68, 57)}<span>MEM 68 / 57</span></div>
+        <div class="fc-legend"><span><i></i>Our sims</span><span><i class="k"></i>Kalshi</span></div>
+      </aside>
+    </section>
+  </div>
+  <main class="wrap fc-main">
+    <section><h3 class="sec">Best bet right now</h3>
+      <article class="fc-card">
+        <div class="fc-pick"><div><h4>Chicago Bulls</h4><div class="meta">vs Cleveland Cavaliers · 8:00 PM ET · 4-12 vs 9-8</div></div><span class="fc-tag">Underdog</span></div>
+        <div class="fc-chance" style="padding-top:44px"><div class="fc-big">
+          <span class="gap" style="left:26%;width:23%"></span>
+          <span class="m" style="left:49%">49%<small>Our sims</small></span><span class="m k" style="left:26%">26%<small>Kalshi</small></span>
+        </div><div class="fc-scale"><span>0%</span><span>50%</span><span>100%</span></div></div>
+        <p class="fc-sum">Our sims give the Bulls a <b>49%</b> chance; Kalshi prices them at <b>26%</b>. Even in our sims they lose about half the time.</p>
+        <div class="fc-lines"><div><span>DraftKings</span><b>+270</b></div><div><span>Kalshi</span><b>+292</b></div><div><span>Our sims</span><b>+103</b></div></div>
+        <ul class="fc-why">${WHY.map(([a, b]) => `<li>${check}<span><b>${a}:</b> ${b}</span></li>`).join("")}</ul>
+        <div class="fc-pay">Bet $9.85 on Kalshi, get back <b>$36.00</b> if they win: <strong>+$26.15</strong>.</div>
+      </article>
+    </section>
+    <section><h3 class="sec">Live now</h3><div class="fc-games">
+      <div class="fc-game"><div class="hd"><span>NBA · DraftKings CLE −180</span><b>Q3 4:12</b></div>
+        <div class="fc-team"><span>Cleveland Cavaliers</span><b>81</b></div><div class="fc-team"><span>Chicago Bulls</span><b>78</b></div>${band(69, 64)}
+        <div class="fc-legend"><span><i></i>Ours: CLE 69%</span><span><i class="k"></i>Kalshi: 64%</span></div></div>
+      <div class="fc-game"><div class="hd"><span>NHL · DraftKings MIN −185</span><b>2nd 11:40</b></div>
+        <div class="fc-team"><span>Minnesota Wild</span><b>2</b></div><div class="fc-team"><span>San Jose Sharks</span><b>1</b></div>${band(74, 71)}
+        <div class="fc-legend"><span><i></i>Ours: MIN 74%</span><span><i class="k"></i>Kalshi: 71%</span></div></div>
+    </div></section>
+  </main></div>`;
+}
+
+function form(s) { return `<span class="form" aria-label="Last five: ${s}">${[...s].map(c => `<i class="${c === "W" ? "w" : ""}">${c}</i>`).join("")}</span>`; }
+function racing() {
+  return `<div class="rf">
+  <header class="rf-top"><div class="wrap"><a class="rf-logo" href="#">${mark("#1b1512", "#b3122a", "#b3122a")}Monte Sports Lab</a><nav class="rf-nav" aria-label="Sections">${nav()}</nav></div></header>
+  <div class="rf-strap"><div class="wrap"><span class="live">LIVE</span><span><b>CLE</b> 81 <b>CHI</b> 78 · Q3 4:12</span><span><b>MIN</b> 2 <b>SJ</b> 1 · 2nd 11:40</span><span><b>MEM</b> 54 <b>CHA</b> 47 · Q2 0:48</span><span><b>OKC</b> 22 <b>IND</b> 19 · Q1 3:05</span></div></div>
+  <div class="wrap">
+    <section class="rf-hero">
+      <div><h1>Every game, played a million times.</h1>
+      <p>Odds from DraftKings and Kalshi beside our own simulated chances, each team's recent form, and why the numbers say what they say.</p>
+      <a class="rf-btn" href="#">Tonight's card</a></div>
+      <table class="rf-tbl" aria-label="Tonight's best gaps"><thead><tr><th>Team</th><th>Form</th><th class="num">Ours</th><th class="num">Kalshi</th><th class="num">DK</th></tr></thead><tbody>
+        <tr><td>Chicago Bulls</td><td>${form("WLLWL")}</td><td class="num"><b>49%</b></td><td class="num">26%</td><td class="num">+270</td></tr>
+        <tr><td>Minnesota Wild</td><td>${form("WWWLW")}</td><td class="num"><b>74%</b></td><td class="num">62%</td><td class="num">−185</td></tr>
+        <tr><td>Memphis Grizzlies</td><td>${form("WWLWW")}</td><td class="num"><b>68%</b></td><td class="num">57%</td><td class="num">−140</td></tr>
+        <tr><td>Oklahoma City Thunder</td><td>${form("WWWWL")}</td><td class="num"><b>42%</b></td><td class="num">38%</td><td class="num">+150</td></tr>
+      </tbody></table>
+    </section>
+  </div>
+  <main class="wrap rf-main">
+    <section><h2>Best bet right now</h2>
+      <article class="rf-pick">
+        <div class="row"><h3>Chicago Bulls</h3><span class="rf-odds">+292</span></div>
+        <div class="meta">vs Cleveland Cavaliers · 8:00 PM ET · 4-12 vs 9-8 · ${form("WLLWL")} · Underdog</div>
+        <div class="rf-pp"><div class="hi"><span>Our sims</span><b>49%</b></div><div><span>Kalshi</span><b>26%</b></div><div><span>DraftKings</span><b>+270</b></div><div><span>Ours as odds</span><b>+103</b></div></div>
+        <ul class="rf-why">${WHY.map(([a, b]) => `<li><b>${a}.</b> ${b}</li>`).join("")}</ul>
+        <div class="rf-pay">Bet $9.85 on Kalshi (36 contracts at 26¢, fee included), get back <b>$36.00</b> if they win: <strong>+$26.15</strong>.</div>
+      </article>
+    </section>
+    <section><h2>Live odds</h2>
+      <table class="rf-tbl"><thead><tr><th>Game</th><th class="num">Score</th><th class="num">DK</th><th class="num">Ours</th></tr></thead><tbody>
+        <tr><td>Cleveland Cavaliers</td><td class="num"><b>81</b></td><td class="num">−180</td><td class="num">69%</td></tr>
+        <tr><td>Chicago Bulls <small>· Q3 4:12</small></td><td class="num"><b>78</b></td><td class="num">+150</td><td class="num">31%</td></tr>
+        <tr><td>Minnesota Wild</td><td class="num"><b>2</b></td><td class="num">−185</td><td class="num">74%</td></tr>
+        <tr><td>San Jose Sharks <small>· 2nd 11:40</small></td><td class="num"><b>1</b></td><td class="num">+155</td><td class="num">26%</td></tr>
+      </tbody></table>
+    </section>
+  </main></div>`;
+}
+
+function book() {
+  return `<div class="bk">
+  <header class="bk-top"><div class="wrap"><a class="bk-logo" href="#">${mark("#e8edf3", "#3fd17f", "#ffcf66")}Monte Sports Lab</a><nav class="bk-nav" aria-label="Sections">${nav()}</nav></div></header>
+  <section class="wrap bk-hero"><h1>Best bets, live odds and fantasy lineups</h1><p>Every game simulated 1,000,000 times, next to DraftKings and Kalshi.</p></section>
+  <main class="wrap bk-main">
+    <section><h2>Best bet right now</h2>
+      <article class="bk-card">
+        <div class="bk-pick"><div><h3>Chicago Bulls</h3><div class="meta">vs Cleveland Cavaliers · 8:00 PM ET</div></div><span class="bk-tag">Underdog</span></div>
+        <div class="bk-bars"><div class="bk-bar"><span>Our sims</span><div><i style="width:49%"></i></div><b>49%</b></div><div class="bk-bar k"><span>Kalshi</span><div><i style="width:26%"></i></div><b>26%</b></div></div>
+        <div class="bk-odds"><button><span>DraftKings</span>+270</button><button><span>Kalshi</span>+292</button><button><span>Our sims</span>+103</button></div>
+        <ul class="bk-why">${WHY.map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join("")}</ul>
+        <div class="bk-pay">Bet $9.85 → get back $36.00 if they win: <strong>+$26.15</strong></div>
+      </article>
+      <a class="bk-btn" href="#">See all picks</a>
+    </section>
+    <section><h2>Live</h2>
+      <div class="bk-game"><div class="hd"><span>NBA</span><b>● Q3 4:12</b></div>
+        <div class="bk-g"><span>Cleveland Cavaliers</span><span class="s">81</span><button>−180</button><button>69%</button></div>
+        <div class="bk-g"><span>Chicago Bulls</span><span class="s">78</span><button>+150</button><button>31%</button></div></div>
+      <div class="bk-game"><div class="hd"><span>NHL</span><b>● 2nd 11:40</b></div>
+        <div class="bk-g"><span>Minnesota Wild</span><span class="s">2</span><button>−185</button><button>74%</button></div>
+        <div class="bk-g"><span>San Jose Sharks</span><span class="s">1</span><button>+155</button><button>26%</button></div></div>
+    </section>
+  </main></div>`;
+}
+
+const variants = [scoreboard, forecast, racing, book];
+
+// ---- picker wiring (verbatim spec)
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+function mount(i) { stage.innerHTML = ''; requestAnimationFrame(() => { stage.innerHTML = variants[i](); }); }
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight();
+  const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url);
+  mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>

@@ -178,7 +178,7 @@ def pitch(xi: list[int]) -> str:
 .pitch .nm {{ font-weight: 700; font-size: .85rem; color: #14202e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .pitch .fx {{ font-size: .7rem; color: #5b6878; }}
 .pitch .pt {{ margin: 5px -6px -6px; background: {COLOR}; color: #fff; font-weight: 700; font-size: .85rem;
-  border-radius: 0 0 8px 8px; padding: 2px 0; font-family: "Barlow Condensed", sans-serif; }}
+  border-radius: 0 0 8px 8px; padding: 2px 0; font-family: "Schibsted Grotesk", sans-serif; }}
 .pitch .cap {{ position: absolute; top: -8px; right: -8px; background: #f2b134; color: #14202e; font-weight: 800;
   font-size: .72rem; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; }}
 .pitch .cap.vice {{ background: #dfe3e8; }}

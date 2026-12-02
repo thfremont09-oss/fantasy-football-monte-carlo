@@ -208,10 +208,19 @@ def result_chip(result: str) -> str:
 
 
 def sim_bars(ours: float, kalshi: float) -> str:
-    """Two bars: our simulated win chance and Kalshi's, so the gap is easy to see."""
-    return (f'<div class="ed-bars"><div><span>Our sims</span><i style="width:{ours * 100:.0f}%"></i>'
-            f'<b>{ours * 100:.0f}%</b></div><div class="k"><span>Kalshi</span><i style="width:{kalshi * 100:.0f}%"></i>'
-            f'<b>{kalshi * 100:.0f}%</b></div></div>')
+    """The forecast bar: chance drawn on the probability ramp, with our sims and Kalshi marked on it and the
+    stretch between them lit, so the gap reads at a glance."""
+    o, k = ours * 100, kalshi * 100
+    lo, hi = min(o, k), max(o, k)
+    # labels sit above their marker; when the two are close, push them apart so they don't collide
+    lo_x, hi_x = (lo, hi) if hi - lo >= 14 else ((lo + hi) / 2 - 7, (lo + hi) / 2 + 7)
+    lab_o, lab_k = (hi_x, lo_x) if o >= k else (lo_x, hi_x)
+    return (f'<div class="fc-chance" role="img" aria-label="Our sims {o:.0f}%, Kalshi {k:.0f}%">'
+            f'<span class="fc-lab" style="left:{min(max(lab_o, 6), 94):.1f}%"><b>{o:.0f}%</b>Our sims</span>'
+            f'<span class="fc-lab k" style="left:{min(max(lab_k, 6), 94):.1f}%"><b>{k:.0f}%</b>Kalshi</span>'
+            f'<div class="fc-track"><span class="fc-gap" style="left:{lo:.1f}%;width:{hi - lo:.1f}%"></span>'
+            f'<i class="fc-m" style="left:{o:.1f}%"></i><i class="fc-m k" style="left:{k:.1f}%"></i></div>'
+            f'<div class="fc-scale"><span>0%</span><span>50%</span><span>100%</span></div></div>')
 
 
 def sim_vs_kalshi(g: live.Game, mine: winprob.OwnOdds | None) -> str:
@@ -305,14 +314,14 @@ a.lv-cardlink, a.lv-cardlink:hover {{ text-decoration: none !important; color: i
   transition: box-shadow .15s, transform .15s, border-color .15s; height: 100%; }}
 @media (hover: hover) {{ a.lv-cardlink:hover .lv-card {{ box-shadow: 0 8px 22px rgba(12,26,43,.12); transform: translateY(-2px);
   border-color: {COLOR}; }} }}
-.lv-card.is-live {{ box-shadow: inset 3px 0 0 #d93025; }}
+.lv-card.is-live {{ box-shadow: var(--shadow), inset 0 0 0 1px rgba(226,87,58,.5) !important; }}
 .lv-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: .35rem; gap: .5rem; }}
 .lv-league {{ font-size: .7rem; font-weight: 600; color: #4a5a6c; display: inline-flex; align-items: center; gap: .45rem;
   flex-wrap: wrap; min-width: 0; }}
 .lv-badge {{ color: #fff !important; font-size: .74rem; font-weight: 700; letter-spacing: .04em; padding: .16rem .5rem;
   border-radius: 4px; white-space: nowrap; }}
 .lv-sport {{ text-transform: uppercase; letter-spacing: .08em; font-size: .66rem; }}
-.lv-day {{ font-family: "Barlow Condensed", sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase;
+.lv-day {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase;
   margin: .9rem 0 0; border-bottom: 2px solid {COLOR}; display: inline-block; padding-right: .5rem; }}
 .lv-live {{ color: #c62828; font-weight: 700; font-size: .8rem; display: inline-flex; align-items: center; gap: .35rem; }}
 .lv-live i {{ width: 8px; height: 8px; border-radius: 50%; background: #e53935; animation: lvpulse 1.2s infinite; }}
@@ -327,7 +336,7 @@ a.lv-cardlink, a.lv-cardlink:hover {{ text-decoration: none !important; color: i
 .lv-card td.lv-team {{ padding-left: 0 !important; text-align: left; display: flex; align-items: center; gap: .45rem; white-space: normal; }}
 .lv-logo {{ width: 22px; height: 22px; flex: 0 0 22px; background: center / contain no-repeat; display: inline-block; }}
 .lv-team small {{ display: block; color: #8592a3; font-size: .7rem; }}
-.lv-score {{ font-family: "Barlow Condensed", sans-serif; font-size: 1.25rem; font-weight: 700; width: 3rem; }}
+.lv-score {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.25rem; font-weight: 700; width: 3rem; }}
 tr.lv-win td.lv-team span, tr.lv-win .lv-score {{ font-weight: 700; color: #0c1a2b; }}
 .lv-dk {{ width: 4.2rem; font-variant-numeric: tabular-nums; }}
 .lv-k {{ width: 4.8rem; font-variant-numeric: tabular-nums; font-weight: 600; }}
@@ -355,7 +364,7 @@ tr.lv-win td.lv-team span, tr.lv-win .lv-score {{ font-weight: 700; color: #0c1a
 .has-tip {{ position: relative; cursor: help; }}
 .has-tip::after {{ content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 8px); width: 250px;
   white-space: normal; text-align: left; background: #111827 !important; color: #f9fafb !important; font: 500 .78rem/1.45
-  "IBM Plex Sans", sans-serif; letter-spacing: 0; text-transform: none; padding: .55rem .7rem; border-radius: 6px;
+  "Schibsted Grotesk", sans-serif; letter-spacing: 0; text-transform: none; padding: .55rem .7rem; border-radius: 6px;
   box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(4px);
   transition: opacity .12s ease, transform .12s ease; z-index: 60; pointer-events: none; }}
 .lv-foot .has-tip::after {{ left: 0; right: auto; }}
@@ -370,9 +379,9 @@ tr.lv-win td.lv-team span, tr.lv-win .lv-score {{ font-weight: 700; color: #0c1a
 .lv-vs {{ font-size: .82rem; line-height: 1.4; color: var(--sub); background: var(--soft); border-radius: 4px;
   padding: .4rem .55rem; margin: .45rem 0 0; }}
 .lv-vs b {{ color: var(--ink); font-weight: 700; }}
-.lv-vs.gd-vs {{ font-size: .98rem; padding: .6rem .8rem; margin: -.4rem 0 .6rem; border-left: 3px solid var(--accent); }}
+.lv-vs.gd-vs {{ font-size: .98rem; padding: .6rem .8rem; margin: -.4rem 0 .6rem; border: 1px solid var(--line); border-radius: 10px; }}
 .lv-more {{ font-size: .74rem; color: {COLOR}; font-weight: 600; margin-top: .35rem; text-align: right; }}
-.lv-count {{ font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em;
+.lv-count {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em;
   margin: .6rem 0 .1rem; color: #14202e; }}
 /* detail view */
 .gd-head {{ background: #fff; border: 1px solid #dfe3e8; border-radius: 6px; padding: 1rem 1.2rem; margin-bottom: 1rem; }}
@@ -381,19 +390,19 @@ tr.lv-win td.lv-team span, tr.lv-win .lv-score {{ font-weight: 700; color: #0c1a
 .gd-team {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: .3rem; }}
 .gd-team .lv-logo {{ width: 56px; height: 56px; flex-basis: 56px; }}
 .gd-team b {{ font-size: 1.05rem; }} .gd-team small {{ color: #8592a3; }}
-.gd-score {{ font-family: "Barlow Condensed", sans-serif; font-size: 3rem; font-weight: 700; line-height: 1; white-space: nowrap; }}
+.gd-score {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 3rem; font-weight: 700; line-height: 1; white-space: nowrap; }}
 .gd-odds {{ display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .9rem; }}
 .gd-box {{ background: #f5f6f8; border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; }}
 .gd-box p {{ margin: 0; }} .gd-box .eyebrow {{ margin-bottom: .3rem; }}
 .gd-row {{ display: flex; justify-content: space-between; gap: .5rem; padding: .12rem 0; }}
 .bb-card .bb-pick {{ display: flex; justify-content: space-between; align-items: baseline; gap: .6rem;
   font-size: 1.05rem; margin: .1rem 0 .1rem; }}
-.bb-price {{ font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem; font-weight: 700; }}
+.bb-price {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.5rem; font-weight: 700; }}
 .bb-game {{ font-size: .8rem; color: #6b7889; margin-bottom: .45rem; }}
 .bb-pay {{ display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; background: #f3f8f4;
   border-radius: 8px; padding: .5rem .7rem; margin: .1rem 0 .4rem; }}
 .bb-pay small {{ display: block; font-size: .68rem; color: #6b7889; text-transform: uppercase; letter-spacing: .05em; }}
-.bb-pay b {{ font-family: "Barlow Condensed", sans-serif; font-size: 1.45rem; line-height: 1.1; }}
+.bb-pay b {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.45rem; line-height: 1.1; }}
 .bb-how {{ font-size: .78rem; color: #4a5a6c; margin-bottom: .45rem; line-height: 1.4; }}
 .bb-stats {{ display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .8rem; font-size: .84rem; }}
 .bb-pos {{ color: #1e8e3e; }} .bb-neg {{ color: #d93025; }}
@@ -406,7 +415,7 @@ tr.lv-win td.lv-team span, tr.lv-win .lv-score {{ font-weight: 700; color: #0c1a
   font-variant-numeric: tabular-nums; color: #fff; }}
 .wl-w {{ background: #1e8e3e; }} .wl-l {{ background: #d93025; }} .wl-d {{ background: #7b8794; }}
 .gd-odds.gd-three {{ grid-template-columns: 1fr 1fr 1fr; }}
-.gd-ours {{ border-left: 3px solid {COLOR}; }}
+.gd-ours {{ border: 1px solid var(--line); }}
 .gd-gap {{ font-weight: 500; color: #6b7889; font-size: .75rem; margin-left: .3rem; }}
 @media (max-width: 900px) {{ .gd-odds.gd-three {{ grid-template-columns: 1fr 1fr; }} }}
 @media (max-width: 640px) {{ .gd-odds, .gd-odds.gd-three {{ grid-template-columns: 1fr; }} .gd-score {{ font-size: 2.3rem; }} }}
@@ -754,13 +763,22 @@ def edge_card(e: bestbets.Edge, stake: float) -> str:
 EDGE_CSS = """<style>
 .ed-say { font-size: .98rem; line-height: 1.5; margin: .35rem 0 .55rem; color: var(--sub); }
 .ed-say b { color: var(--ink); }
-.ed-big { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.45rem; color: var(--accent); }
+.ed-big { font-family: "Schibsted Grotesk", sans-serif; font-weight: 700; font-size: 1.45rem; color: var(--accent); }
 .st-key-bb_stake_row { max-width: 240px; margin-bottom: .4rem; }
 .ed-dog { display: inline-block; font-size: .72rem; font-weight: 700; color: #b26a00; background: rgba(178,106,0,.1);
   border-radius: 4px; padding: .12rem .45rem; margin-top: .3rem; }
-.ed-note { font-size: .92rem; line-height: 1.55; color: var(--sub); background: var(--soft); border: 1px solid var(--line);
-  border-left: 3px solid #b26a00; border-radius: 6px; padding: .6rem .85rem; margin: .1rem 0 .9rem; max-width: 80ch; }
+.ed-note { font-size: .92rem; line-height: 1.55; color: var(--sub); background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; margin: .1rem 0 .9rem; max-width: 80ch; }
 .ed-note b { color: var(--ink); }
+.fc-chance { position: relative; padding-top: 2.6rem; margin: .5rem 0 .9rem; }
+.fc-lab { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: .72rem; line-height: 1.15;
+  color: var(--muted); white-space: nowrap; }
+.fc-lab b { display: block; font-size: 1rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fc-track { position: relative; height: 16px; border-radius: 8px; background: var(--ramp, linear-gradient(90deg,#2c5fa8,#1f9e95 40%,#e8b04b 70%,#e2573a)); }
+.fc-gap { position: absolute; top: 4px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.6); }
+.fc-m { position: absolute; top: -5px; width: 4px; height: 26px; border-radius: 2px; background: var(--ink);
+  transform: translateX(-50%); box-shadow: 0 0 0 2px var(--card); }
+.fc-m.k { background: var(--card); box-shadow: 0 0 0 2px var(--ink); }
+.fc-scale { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); margin-top: .35rem; }
 .ed-why { margin: .2rem 0 .7rem; padding: .55rem .75rem; background: var(--soft); border: 1px solid var(--line);
   border-radius: 6px; }
 .ed-why p { margin: 0 0 .25rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;

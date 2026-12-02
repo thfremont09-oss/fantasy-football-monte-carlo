@@ -44,14 +44,14 @@ st.markdown("""
 /* page grid: stories on the left, headlines and our model on the right */
 .front { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2.2rem; align-items: start; }
 @media (max-width: 900px) { .front { grid-template-columns: 1fr; gap: 1.6rem; } }
-.hd { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em;
+.hd { font-family: "Schibsted Grotesk", sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em;
   color: var(--ink); margin: 0 0 .8rem; padding-bottom: .45rem; position: relative; border-bottom: 1px solid var(--line); }
 .hd::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 3px; background: var(--accent); }
 
 .lead { display: block; text-decoration: none !important; color: var(--ink) !important; margin-bottom: 1.6rem; }
 .lead .img { aspect-ratio: 16 / 9; background: var(--soft) center / cover no-repeat; border-radius: 6px; }
 .kick { display: inline-block; font-size: .75rem; font-weight: 800; margin: .75rem 0 .3rem; }
-.lead h2 { font-family: "Source Serif 4", Georgia, serif !important; font-size: clamp(1.7rem, 3.4vw, 2.4rem) !important;
+.lead h2 { font-family: "Schibsted Grotesk", Georgia, serif !important; font-size: clamp(1.7rem, 3.4vw, 2.4rem) !important;
   line-height: 1.12 !important; letter-spacing: -.01em !important; margin: 0 0 .5rem !important; padding: 0 !important;
   font-weight: 700 !important; color: var(--ink) !important; }
 .lead p { font-size: 1.04rem; line-height: 1.6; color: var(--sub); margin: 0 0 .4rem; max-width: 62ch; }
@@ -64,7 +64,7 @@ st.markdown("""
 .story { display: block; text-decoration: none !important; color: var(--ink) !important; }
 .story .img { aspect-ratio: 3 / 2; background: var(--soft) center / cover no-repeat; border-radius: 6px; }
 .story .kick { margin-top: .55rem; }
-.story h3 { font-family: "Source Serif 4", Georgia, serif !important; font-size: 1.1rem !important; line-height: 1.28 !important;
+.story h3 { font-family: "Schibsted Grotesk", Georgia, serif !important; font-size: 1.1rem !important; line-height: 1.28 !important;
   letter-spacing: 0 !important; margin: 0 0 .3rem !important; padding: 0 !important; font-weight: 700 !important;
   color: var(--ink) !important; }
 
@@ -81,7 +81,7 @@ st.markdown("""
 .model p.lede { margin: 0 0 .5rem; font-size: .88rem; color: var(--muted); }
 .take { padding: .65rem 0; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.5; color: var(--sub); }
 .take b { color: var(--ink); }
-.take .big { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--accent); }
+.take .big { font-family: "Schibsted Grotesk", sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--accent); }
 .take a, .model .go a { color: var(--accent) !important; font-weight: 700; text-decoration: none !important; }
 .model .go { display: flex; gap: 1.1rem; margin-top: .55rem; font-size: .88rem; }
 
@@ -90,7 +90,7 @@ st.markdown("""
 @media (max-width: 900px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .tools { grid-template-columns: 1fr; } }
 .tools a { display: block; padding: .75rem 0 .8rem; border-bottom: 1px solid var(--line); text-decoration: none !important; }
-.tools b { display: flex; align-items: center; gap: .5rem; font-family: "Archivo", sans-serif; font-weight: 800;
+.tools b { display: flex; align-items: center; gap: .5rem; font-family: "Schibsted Grotesk", sans-serif; font-weight: 800;
   font-size: 1rem; color: var(--ink); }
 .tools b i { width: 4px; height: 16px; border-radius: 2px; }
 .tools span { display: block; font-size: .86rem; line-height: 1.45; color: var(--muted); margin-top: .2rem; }

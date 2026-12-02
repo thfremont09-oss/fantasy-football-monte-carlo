@@ -67,9 +67,9 @@ for l in legs:
 rows = sorted(board.values(), key=lambda b: (-b["niche"], b["next"]))
 top = rows[0]
 st.markdown(f"""
-<div style="background:#fff;border:1px solid #dfe3e8;border-left:6px solid {COLOR};border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.8rem">
+<div style="background:#fff;border:1px solid #dfe3e8;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.8rem">
   <p class="eyebrow" style="color:{COLOR};margin:0">Most obscure thing on the board</p>
-  <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:700;line-height:1.1">{top['League']}</div>
+  <div style="font-family:"Schibsted Grotesk",sans-serif;font-size:1.7rem;font-weight:700;line-height:1.1">{top['League']}</div>
   <p style="margin:.2rem 0 0;color:#3b4857">{top['Sport']} · {top['example']} · {ui.fmt_start(top['next'])} ET ·
   {len(top['games'])} game{'s' if len(top['games']) > 1 else ''} open</p>
 </div>""", unsafe_allow_html=True)

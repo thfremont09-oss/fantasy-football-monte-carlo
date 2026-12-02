@@ -11,7 +11,8 @@ from ffmc.ui import APP_VERSION, SPORTS, banner
 
 
 def eyebrow(text: str) -> None:
-    st.markdown(f'<p class="eyebrow">{text}</p>', unsafe_allow_html=True)
+    """Section labels used to sit above each heading; the headings speak for themselves now."""
+    return None
 
 
 def real_code(*fns) -> None:

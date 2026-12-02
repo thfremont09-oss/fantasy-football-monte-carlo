@@ -79,7 +79,7 @@ def loading_screen(color: str):
         cells = [("Markets scanned", f"{stats.get('scanned', 0):,}"), ("Leagues", f"{stats.get('leagues', 0) or '...'}"),
                  ("DraftKings legs", f"{stats.get('dk_legs', 0):,}"), ("Kalshi legs", f"{stats.get('kalshi_legs', 0):,}")]
         tiles = "".join(f'<div style="flex:1;min-width:120px;background:#0c1a2b;border:1px solid #233a55;border-radius:8px;'
-                        f'padding:.6rem .8rem"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:1.9rem;'
+                        f'padding:.6rem .8rem"><div style="font-family:\'Schibsted Grotesk\',sans-serif;font-size:1.9rem;'
                         f'font-weight:700;color:#f2b134;line-height:1">{v}</div><div style="color:#9fb0c3;font-size:.7rem;'
                         f'letter-spacing:.1em;text-transform:uppercase;font-weight:600">{k}</div></div>' for k, v in cells)
         board.markdown(f"""
@@ -166,7 +166,7 @@ def render_results(sim: pl.Simulation, legs: list[pl.Leg], stake: float, show_ni
             h1, h2 = st.columns([3, 2], vertical_alignment="center")
             kind = f"Bet {n} · single" if len(par.legs) == 1 else f"Parlay {n} · {len(par.legs)} legs"
             h1.markdown(f"**{kind}** · place on **{par.app}**")
-            h2.markdown(f"<div style='text-align:right'><span style='font-family:Barlow Condensed,sans-serif;font-size:1.6rem;"
+            h2.markdown(f"<div style='text-align:right'><span style='font-family:Schibsted Grotesk,sans-serif;font-size:1.6rem;"
                         f"font-weight:700'>{par.payout:,.2f}x</span> &nbsp;<span style='color:#4a5a6c'>${stake:,.0f} → "
                         f"${stake * par.payout:,.2f}</span></div>", unsafe_allow_html=True)
             k1, k2, k3 = st.columns(3)

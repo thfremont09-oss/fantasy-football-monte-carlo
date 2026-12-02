@@ -8,36 +8,36 @@ gatherUsageStats = false
 # and the Light / Dark button in the header overrides it.
 [theme]
 showWidgetBorder = true
-baseRadius = "small"
+baseRadius = "medium"
 baseFontSize = 15
-font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&display=swap"
+font = "Schibsted Grotesk:https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+headingFont = "Schibsted Grotesk:https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&display=swap"
 codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
 headingFontWeights = [800, 800, 700]
 headingFontSizes = ["2.4rem", "1.75rem", "1.3rem"]
 
 [theme.light]
-primaryColor = "#16324f"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f1f3f6"
-textColor = "#14202e"
-linkColor = "#1d5fa8"
-borderColor = "#dfe3e8"
-codeBackgroundColor = "#f0f2f5"
-dataframeHeaderBackgroundColor = "#eceff3"
+primaryColor = "#2c5fa8"
+backgroundColor = "#f3f6f9"
+secondaryBackgroundColor = "#e9eff5"
+textColor = "#0f2233"
+linkColor = "#2c5fa8"
+borderColor = "#d6dfe8"
+codeBackgroundColor = "#e9eff5"
+dataframeHeaderBackgroundColor = "#eaf0f6"
 
 [theme.light.sidebar]
-backgroundColor = "#eceff3"
+backgroundColor = "#e9eff5"
 
 [theme.dark]
-primaryColor = "#5b9cf0"
-backgroundColor = "#0d141d"
-secondaryBackgroundColor = "#18222f"
-textColor = "#e3e9f0"
-linkColor = "#7fb2f5"
-borderColor = "#2a3644"
-codeBackgroundColor = "#141d28"
-dataframeHeaderBackgroundColor = "#18222f"
+primaryColor = "#6fa3e8"
+backgroundColor = "#0b1520"
+secondaryBackgroundColor = "#14243a"
+textColor = "#e6edf4"
+linkColor = "#8db8f0"
+borderColor = "#223650"
+codeBackgroundColor = "#12202f"
+dataframeHeaderBackgroundColor = "#14243a"
 
 [theme.dark.sidebar]
-backgroundColor = "#141d28"
+backgroundColor = "#0f1b28"

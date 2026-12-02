@@ -15,13 +15,13 @@ esc = html.escape
 
 CSS = """<style>
 .ps-head { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; border: 1px solid var(--line);
-  border-radius: 10px; background: var(--card); border-left: 6px solid var(--tc, #16324f); }
+  border-radius: 12px; background: var(--card); }
 .ps-head .ini { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
   background: var(--soft); flex: 0 0 auto; }
-.ps-head .ini { display: flex; align-items: center; justify-content: center; font: 800 1.8rem Archivo, sans-serif;
-  color: var(--muted); position: relative; overflow: hidden; }
+.ps-head .ini { display: flex; align-items: center; justify-content: center; font: 800 1.8rem "Schibsted Grotesk", sans-serif;
+  color: var(--muted); position: relative; overflow: hidden; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--tc, #2c5fa8); }
 .ps-head .ini img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: var(--soft); }
-.ps-head h2 { margin: 0; padding: 0; font: 800 1.9rem/1.1 Archivo, sans-serif; color: var(--ink); }
+.ps-head h2 { margin: 0; padding: 0; font: 800 1.9rem/1.1 "Schibsted Grotesk", sans-serif; color: var(--ink); }
 .ps-head .sub { color: var(--sub); font-weight: 600; margin-top: .2rem; }
 .ps-head .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
 .ps-head .chips span { font-size: .82rem; border: 1px solid var(--line); border-radius: 999px; padding: .12rem .6rem;
@@ -35,20 +35,20 @@ CSS = """<style>
 .ps-live .row { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .5rem; }
 .ps-live .row div { min-width: 3.6rem; }
 .ps-live .row small { display: block; color: var(--muted); font-size: .75rem; font-weight: 600; }
-.ps-live .row b { font: 700 1.25rem "Barlow Condensed", Archivo, sans-serif; color: var(--ink); }
+.ps-live .row b { font: 700 1.25rem "Schibsted Grotesk", sans-serif; color: var(--ink); }
 .ps-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .8rem; margin: 1rem 0; }
 .ps-key { border: 1px solid var(--line); border-radius: 10px; padding: .8rem .95rem; background: var(--card); }
-.ps-key h4 { margin: 0 0 .45rem; padding: 0; font: 700 .8rem Archivo, sans-serif; letter-spacing: .06em;
+.ps-key h4 { margin: 0 0 .45rem; padding: 0; font: 700 .8rem "Schibsted Grotesk", sans-serif; letter-spacing: .06em;
   text-transform: uppercase; color: var(--muted); }
-.ps-key .big { font: 800 2.2rem/1 Archivo, sans-serif; color: var(--ink); }
-.ps-key .big small { font: 600 .8rem "IBM Plex Sans", sans-serif; color: var(--muted); margin-left: .35rem; }
+.ps-key .big { font: 800 2.2rem/1 "Schibsted Grotesk", sans-serif; color: var(--ink); }
+.ps-key .big small { font: 600 .8rem "Schibsted Grotesk", sans-serif; color: var(--muted); margin-left: .35rem; }
 .ps-key .pg { color: var(--sub); font-size: .85rem; margin-top: .2rem; }
 .ps-key .trio { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .7rem; padding-top: .6rem;
   border-top: 1px solid var(--line); }
 .ps-key .trio small { display: block; color: var(--muted); font-size: .75rem; font-weight: 600; }
 .ps-key .trio b { font-size: 1.05rem; color: var(--ink); }
 .ps-facts { border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem .5rem; background: var(--card); }
-.ps-facts h3 { margin: 0 0 .3rem; padding: 0; font: 800 1.15rem Archivo, sans-serif; color: var(--ink); }
+.ps-facts h3 { margin: 0 0 .3rem; padding: 0; font: 800 1.15rem "Schibsted Grotesk", sans-serif; color: var(--ink); }
 .ps-facts ul { margin: 0; padding-left: 1.1rem; } .ps-facts li { margin: .35rem 0; color: var(--sub); }
 .ps-facts li strong { color: var(--ink); }
 .ps-last { color: var(--sub); margin: .2rem 0 .6rem; }

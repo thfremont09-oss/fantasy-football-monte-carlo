@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 import base64
+import re
 from pathlib import Path
 
 import streamlit as st
 
-APP_VERSION = "2026-11-24b"  # bump on each release so you can tell which version is live
+APP_VERSION = "2026-12-02a"  # bump on each release so you can tell which version is live
 
-NAVY = "#0c1a2b"
+NAVY = "#0f2233"
 SHADOW = "none"
 INK = "#14202e"
-BORDER = "#dfe3e8"
+BORDER = "#d6dfe8"
 
 # One color per sport, plus a subtle texture for its banner.
 SPORTS = {
@@ -52,7 +53,7 @@ BRAND_TEXT_W = f"calc(100% - {BRAND_TEXT_X} - 1.55rem)"   # its width (minus the
 
 SITE_CSS = f"""
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap");
 /* ---------- colours shared by custom pieces (switched for dark mode below) ---------- */
 :root {{ --ink: #111827; --sub: #374151; --muted: #6b7280; --line: #e5e7eb; --card: #ffffff; --soft: #f5f6f8;
   --accent: #d6232a; }}
@@ -91,7 +92,7 @@ a, button {{ touch-action: manipulation; }}
 .st-key-brand a[data-testid="stPageLink-NavLink"] > span:first-child {{ display: none; }}
 .st-key-brand a[data-testid="stPageLink-NavLink"] {{ padding-left: 0; background: none !important; }}
 /* wordmark: the bell-curve mark, then "Monte Sports Lab" */
-.st-key-brand p {{ color: #fff !important; font-family: "Archivo", sans-serif !important;
+.st-key-brand p {{ color: #fff !important; font-family: "Schibsted Grotesk", sans-serif !important;
   font-size: 1.4rem !important; font-weight: 800 !important; letter-spacing: -.02em; display: flex !important;
   align-items: center; gap: .6rem; }}
 .st-key-brand p::before {{ content: ""; flex: 0 0 auto; width: 2.1rem; height: 2.1rem; border-radius: 8px;
@@ -230,8 +231,8 @@ h3 {{ margin-top: .3rem !important; }}
 .st-key-settings [data-testid="stPills"] button p {{ font-size: .98rem; font-weight: 600; }}
 
 /* ---------- type ---------- */
-h1, h2, h3, .banner h1 {{ font-family: "Archivo", sans-serif !important; letter-spacing: -.01em; font-weight: 800 !important; }}
-[data-testid="stMetricValue"] {{ font-family: "Barlow Condensed", sans-serif; font-weight: 600; }}
+h1, h2, h3, .banner h1 {{ font-family: "Schibsted Grotesk", sans-serif !important; letter-spacing: -.01em; font-weight: 800 !important; }}
+[data-testid="stMetricValue"] {{ font-family: "Schibsted Grotesk", sans-serif; font-weight: 600; }}
 .eyebrow {{ text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700;
   color: #4a5a6c; margin: 0 0 .2rem 0; }}
 p.lead {{ font-size: 1.1rem; line-height: 1.6; color: #3b4857; max-width: 64ch; }}
@@ -291,7 +292,7 @@ p.lead {{ font-size: 1.1rem; line-height: 1.6; color: #3b4857; max-width: 64ch; 
   margin: .3rem 0 .4rem; }}
 .tile {{ background: #fff; border: 1px solid {BORDER}; border-radius: 6px; padding: 1rem 1.1rem; box-shadow: {SHADOW};
   height: 100%; }}
-.tile .big {{ font-family: "Barlow Condensed", sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; margin: .2rem 0; }}
+.tile .big {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; margin: .2rem 0; }}
 .tile p {{ margin: .25rem 0 0; color: #3b4857; font-size: .93rem; line-height: 1.5; }}
 .tile ul {{ margin: .4rem 0 0; padding: 0; list-style: none; }}
 .tile li {{ margin: .45rem 0 0; padding-left: .7rem; border-left: 3px solid var(--c, #c4ccd6); font-size: .93rem;
@@ -299,7 +300,7 @@ p.lead {{ font-size: 1.1rem; line-height: 1.6; color: #3b4857; max-width: 64ch; 
 /* step tiles */
 .step {{ border-left: 4px solid #f2b134; padding: .2rem 0 .2rem .9rem; }}
 .tile.step {{ padding: 1rem 1.1rem; border-left: 4px solid #f2b134; }}
-.step b {{ font-family: "Barlow Condensed", sans-serif; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .02em; }}
+.step b {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .02em; }}
 .step p {{ margin: .3rem 0 0 0; color: #3b4857; }}
 </style>
 """
@@ -359,13 +360,17 @@ def is_dark() -> bool | None:
 
 def apply_site_css() -> None:
     dark = is_dark()
+    rules = DARK_RULES + FORECAST_DARK
     if dark:
-        extra = DARK_RULES
+        extra = rules
     elif dark is None:   # not known yet: follow the device setting until the browser reports it
-        extra = f"@media (prefers-color-scheme: dark) {{ {DARK_RULES} }}"
+        extra = f"@media (prefers-color-scheme: dark) {{ {rules} }}"
     else:
         extra = ""
-    st.markdown(SITE_CSS + (f"<style>{extra}</style>" if extra else ""), unsafe_allow_html=True)
+    css = SITE_CSS + f"<style>{FORECAST_CSS}</style>" + (f"<style>{extra}</style>" if extra else "")
+    # One line: Markdown would otherwise end the style block at a blank line, or read a line starting with
+    # "* {" as a bullet, and print the rest of the styles as page text.
+    st.markdown(re.sub(r"\s*\n\s*", " ", css), unsafe_allow_html=True)
 
 
 THEME_JS = """
@@ -398,19 +403,102 @@ def theme_button(pages: list[str], current: str) -> None:
 
 
 def banner(sport: str, title: str, text: str, chips: list[str] | None = None) -> None:
-    """Page header: a small colored sport tag, a bold headline, one plain sentence and a line of facts.
-    Also tints primary buttons in the sport's color."""
+    """Page header: the headline, one plain sentence, and the page's facts as small pills."""
     s = SPORTS[sport]
-    meta = " <span>·</span> ".join(chips or [])
-    st.markdown(f"""<style>
-.stButton button[kind="primary"] {{ background: {s['color']}; border-color: {s['color']}; }}
-.stButton button[kind="primary"]:active {{ background: {s['dark']}; border-color: {s['dark']}; }}
-@media (hover: hover) {{ .stButton button[kind="primary"]:hover {{ background: {s['dark']}; border-color: {s['dark']}; }} }}
-</style>
-<div class="phead" style="--c:{s['color']}"><p class="ptag"><i></i>{s['label']}</p><h1>{title}</h1><p class="dek">{text}</p>{f'<p class="pmeta">{meta}</p>' if chips else ''}</div>""",
-                unsafe_allow_html=True)
+    pills = "".join(f'<span class="pchip">{c}</span>' for c in chips or [])
+    st.markdown(f'<div class="phead" style="--c:{s["color"]}"><h1>{title}</h1><p class="dek">{text}</p>'
+                + (f'<p class="pmeta">{pills}</p>' if chips else "") + "</div>", unsafe_allow_html=True)
 
 
 def card_top(sport: str, label: str) -> str:
     """A thin bar in the sport's color across the top of a card, with a small label under it."""
     return f'<div class="card-top" style="--c:{SPORTS[sport]["color"]}">{label}</div>'
+
+
+# ---------------------------------------------------------------- Forecast
+# The site's look: a weather forecast for games. Ink-navy shell, calm cool panels, one workhorse grotesk, and
+# chance drawn the way forecasts draw it: on a blue-to-coral probability ramp. Colour is reserved for chance,
+# state (live, win, loss) and the one primary action per screen.
+FORECAST_CSS = """
+:root { --ink: #0f2233; --sub: #3d5063; --muted: #5a6c7e; --line: #d6dfe8; --card: #ffffff; --soft: #eef3f7;
+  --accent: #e2573a; --r1: #2c5fa8; --r2: #1f9e95; --r3: #e8b04b; --r4: #e2573a;
+  --ramp: linear-gradient(90deg, #2c5fa8, #1f9e95 40%, #e8b04b 70%, #e2573a);
+  --shadow: 0 1px 2px rgba(15,34,51,.05), 0 10px 30px -18px rgba(15,34,51,.32); }
+::selection { background: #d9e7f7; color: #0f2233; }
+html { accent-color: #2c5fa8; }
+:focus-visible { outline: 2px solid #2c5fa8; outline-offset: 2px; }
+* { scrollbar-color: #b9c6d3 transparent; }
+h1, h2, h3 { letter-spacing: -.02em !important; font-weight: 800 !important; text-wrap: balance; }
+[data-testid="stMetricValue"], td, .gd-score, .ed-big, .tile .big { font-variant-numeric: tabular-nums; }
+[data-testid="stMetricValue"] { font-weight: 800 !important; letter-spacing: -.02em; }
+
+/* shell: ink band with the probability ramp along its foot */
+.st-key-site_header::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 3px;
+  transform: translateX(-50%); background: var(--ramp); pointer-events: none; }
+.st-key-brand p { letter-spacing: -.02em !important; }
+.st-key-nav_inline a[data-testid="stPageLink-NavLink"] { height: 38px !important; min-height: 38px !important;
+  border: 0 !important; border-radius: 8px !important; margin: 19px 0 !important; transition: background .15s ease-out; }
+.st-key-nav_inline a[data-testid="stPageLink-NavLink"] p { background-image: none !important; padding-bottom: 0 !important;
+  font-weight: 600 !important; }
+[class*="st-key-navlink_on"] a[data-testid="stPageLink-NavLink"] { background: rgba(255,255,255,.12) !important; }
+@media (hover: hover) { .st-key-nav_inline a[data-testid="stPageLink-NavLink"]:hover { background: rgba(255,255,255,.06) !important; } }
+
+/* page header: headline, plain sentence, fact pills */
+.phead { border-bottom: 0 !important; padding: .9rem 0 1.2rem !important; margin-bottom: .8rem !important; }
+.phead h1 { font-size: clamp(2rem, 4.2vw, 2.9rem) !important; line-height: 1.04 !important; letter-spacing: -.03em !important;
+  margin-bottom: .6rem !important; max-width: 22ch; }
+.phead .dek { font-size: 1.04rem; color: var(--sub); max-width: 64ch; }
+.pmeta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem !important; }
+.pchip { display: inline-flex; align-items: center; gap: .4rem; background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: .22rem .7rem; font-size: .8rem; font-weight: 600; color: var(--sub); }
+.pmeta span.pchip { color: var(--sub); margin: 0; }
+.pchip:first-child::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+
+/* panels: one calm card language everywhere */
+.lv-card, .tile, [class*="st-key-card_"], .gd-head, .ps-key, .ps-head, .ps-facts, .f1-card, .st-key-settings,
+.st-key-bb_settings, .bb-card, [data-testid="stMetric"] { border-radius: 12px !important; border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important; background-color: var(--card) !important; }
+[data-testid="stMetric"] { border-top-width: 1px !important; padding: .8rem 1rem !important; }
+[data-testid="stExpander"] details { border-radius: 12px !important; border-color: var(--line) !important; }
+[data-testid="stDataFrame"] { border-radius: 10px; }
+
+/* the one primary action: ink, not a sport colour */
+.stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button {
+  background: #0f2233 !important; border-color: #0f2233 !important; color: #fff !important; border-radius: 8px !important;
+  font-weight: 700 !important; }
+@media (hover: hover) { .stButton button[kind="primary"]:hover { background: #1c3a55 !important; border-color: #1c3a55 !important; } }
+[class*="st-key-cardlink_"] a[data-testid="stPageLink-NavLink"] { border-radius: 8px !important; background: #0f2233 !important; }
+
+/* labels are quiet labels, not shouted kickers */
+.eyebrow { text-transform: none !important; letter-spacing: 0 !important; font-size: .84rem !important; font-weight: 600 !important;
+  color: var(--muted) !important; }
+.card-top { border-top: 0 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: .84rem !important;
+  padding-top: 1rem !important; display: flex; align-items: center; gap: .45rem; }
+.card-top::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: 0 0 auto; }
+
+/* no stripes down the side of boxes: dots and full borders instead */
+.tile li { border-left: 0 !important; padding-left: 1rem !important; position: relative; }
+.tile li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c, #9fb0c3); }
+.step { border-left: 0 !important; } .tile.step { border-left: 1px solid var(--line) !important; }
+.step b { text-transform: none !important; letter-spacing: -.01em !important; }
+"""
+
+FORECAST_DARK = """
+:root { --ink: #e6edf4; --sub: #c2cfdb; --muted: #95a6b7; --line: #223650; --card: #12202f; --soft: #0f1b28;
+  --accent: #ff7a5c; --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 30px -18px rgba(0,0,0,.75); }
+::selection { background: #244a77; color: #ffffff; }
+html { accent-color: #6fa3e8; }
+:focus-visible { outline-color: #8db8f0; }
+* { scrollbar-color: #34506e transparent; }
+.st-key-site_header, .st-key-site_header::before { background: #07101a !important; }
+.lv-card, .tile, [class*="st-key-card_"], .gd-head, .ps-key, .ps-head, .ps-facts, .f1-card, .st-key-settings,
+.st-key-bb_settings, .bb-card, [data-testid="stMetric"], [data-testid="stExpander"] details {
+  background-color: var(--card) !important; border-color: var(--line) !important; }
+.pmeta span.pchip, .pchip { background: #12202f; border-color: #223650; color: #c2cfdb; }
+.stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button { background: #6fa3e8 !important;
+  border-color: #6fa3e8 !important; color: #07101a !important; }
+@media (hover: hover) { .stButton button[kind="primary"]:hover { background: #8db8f0 !important; border-color: #8db8f0 !important; } }
+[class*="st-key-cardlink_"] a[data-testid="stPageLink-NavLink"] { background: #1d3550 !important; }
+.lv-card.is-live { box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,122,92,.45) !important; }
+"""

@@ -202,7 +202,7 @@ st.markdown(f"""<style>
 .f1-flag {{ width: 18px; height: 12px; background: center / cover no-repeat; display: inline-block; border-radius: 2px; }}
 .f1-nums {{ display: flex; justify-content: space-between; margin-top: .45rem; }}
 .f1-nums small {{ display: block; font-size: .66rem; color: #6b7889; text-transform: uppercase; letter-spacing: .05em; }}
-.f1-nums b {{ font-family: "Barlow Condensed", sans-serif; font-size: 1.3rem; }}
+.f1-nums b {{ font-family: "Schibsted Grotesk", sans-serif; font-size: 1.3rem; }}
 .f1-drs {{ position: absolute; top: .45rem; right: .45rem; background: {COLOR}; color: #fff; font-size: .7rem;
   font-weight: 700; padding: .12rem .45rem; border-radius: 4px; letter-spacing: .03em; }}
 </style>""", unsafe_allow_html=True)

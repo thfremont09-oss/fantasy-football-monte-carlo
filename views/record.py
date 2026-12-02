@@ -56,7 +56,7 @@ st.markdown("""<style>
   padding: .75rem .9rem .8rem; text-decoration: none !important; background: var(--card); }
 .rec-sum small { display: block; font-size: .72rem; font-weight: 800; color: var(--c); text-transform: uppercase;
   letter-spacing: .06em; }
-.rec-sum b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.9rem; line-height: 1.1;
+.rec-sum b { display: block; font-family: "Schibsted Grotesk", sans-serif; font-size: 1.9rem; line-height: 1.1;
   color: var(--ink); margin: .15rem 0; }
 .rec-sum span { font-size: .85rem; color: var(--sub); line-height: 1.4; }
 .rec-how { font-size: .95rem; color: var(--sub); line-height: 1.55; max-width: 75ch; margin: 0 0 .8rem; }
